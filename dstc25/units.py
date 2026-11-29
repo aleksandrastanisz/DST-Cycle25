@@ -41,7 +41,8 @@ def merge_small_blocks(counts: list[int], min_hours: int = MIN_QUIET_HOURS) -> l
     return [labels[b] for b in owner]
 
 
-def split_units(dst: pd.Series, name: str, lo: str, hi: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+def split_units(dst: pd.Series, name: str, lo: str, hi: str, before_h: int = storms.WINDOW_BEFORE_H,
+                after_h: int = storms.WINDOW_AFTER_H) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Units of one split from the Dst series of all splits (indexed by tz-aware t_start).
 
     Returns (hours, units):
@@ -52,7 +53,7 @@ def split_units(dst: pd.Series, name: str, lo: str, hi: str) -> tuple[pd.DataFra
         t_min, dst_min, n_hours.
     """
     lo_t, hi_t = pd.Timestamp(lo, tz="UTC"), pd.Timestamp(hi, tz="UTC")
-    every = storms.storm_windows(dst)
+    every = storms.storm_windows(dst, before_h, after_h)
     own = storms.assign_to_split(every, lo, hi).sort_values("start").reset_index(drop=True)
     t = pd.date_range(lo_t, hi_t, freq="h")
     hours = pd.DataFrame({"t_target": t, "unit": None, "kind": None, "category": None,

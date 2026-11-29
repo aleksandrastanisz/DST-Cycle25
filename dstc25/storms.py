@@ -36,8 +36,10 @@ def find_minima(dst: pd.Series) -> pd.Series:
     return d[is_min]
 
 
-def storm_windows(dst: pd.Series) -> pd.DataFrame:
+def storm_windows(dst: pd.Series, before_h: int = WINDOW_BEFORE_H, after_h: int = WINDOW_AFTER_H) -> pd.DataFrame:
     """Merged storm windows (protocol 6.2): [t_min - 24 h, t_min + 48 h], overlapping windows merged.
+
+    before_h and after_h change the window only for sensitivity analysis S3.
 
     Columns: start, end (inclusive t_start of first and last hour), t_min and dst_min of the
     lowest minimum, n_minima, category ('moderate' or 'intense') and superintense (bool).
@@ -45,7 +47,7 @@ def storm_windows(dst: pd.Series) -> pd.DataFrame:
     minima = find_minima(dst)
     rows = []
     for t, value in minima.items():
-        start, end = t - WINDOW_BEFORE_H * HOUR, t + WINDOW_AFTER_H * HOUR
+        start, end = t - before_h * HOUR, t + after_h * HOUR
         if rows and start <= rows[-1]["end"]:
             last = rows[-1]
             last["end"] = max(last["end"], end)
