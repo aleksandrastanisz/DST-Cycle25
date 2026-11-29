@@ -18,5 +18,10 @@
   "opened_utc": "2026-11-29T14:47:31Z",
   "commit": "b26d199486eb0e855bb73af3caa7e568e5dbf327",
   "purpose": "ablations A1-A4, X4, M13"
+ },
+ {
+  "opened_utc": "2026-11-29T15:32:08Z",
+  "commit": "656470dc04c994385ef60e375b14ca8c0de8cfe2",
+  "purpose": "M5 correction"
  }
 ]

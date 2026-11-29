@@ -1,0 +1,614 @@
+{
+ "session": {
+  "started": "2026-11-29T15:32:08Z",
+  "commit": "656470dc04c994385ef60e375b14ca8c0de8cfe2",
+  "uncommitted_changes": true,
+  "python": "3.12.9",
+  "xgboost": "3.4.1",
+  "torch": "2.15.0+cpu"
+ },
+ "commit": "656470dc04c994385ef60e375b14ca8c0de8cfe2",
+ "test_openings": 5,
+ "M5": {
+  "X_h1": {
+   "quiet": {
+    "split": {
+     "M5": 12.783570035385523,
+     "M5_finite_hours": 12.783570035385523,
+     "infinite_hours": 0,
+     "hours": 42488,
+     "M5_e_main": 12.783570035385523
+    },
+    "mond": {
+     "M5": 12.729961104965353,
+     "M5_finite_hours": 12.729961104965353,
+     "infinite_hours": 0,
+     "hours": 42488,
+     "M5_e_main": 12.729961104965353
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 12.090232941257112,
+     "infinite_hours": 123,
+     "hours": 42488,
+     "M5_e_main": 12.090232941257112
+    },
+    "aci_0.005": {
+     "M5": 12.64068682975794,
+     "M5_finite_hours": 12.64068682975794,
+     "infinite_hours": 0,
+     "hours": 42488,
+     "M5_e_main": 12.64068682975794
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 12.01424265765366,
+     "infinite_hours": 1019,
+     "hours": 42488,
+     "M5_e_main": 12.01424265765366
+    }
+   },
+   "moderate": {
+    "split": {
+     "M5": 22.588528587416313,
+     "M5_finite_hours": 22.588528587416313,
+     "infinite_hours": 0,
+     "hours": 6227,
+     "M5_e_main": 22.588528587416313
+    },
+    "mond": {
+     "M5": 20.633797804085425,
+     "M5_finite_hours": 20.633797804085425,
+     "infinite_hours": 0,
+     "hours": 6227,
+     "M5_e_main": 20.633797804085425
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 19.523549349760724,
+     "infinite_hours": 91,
+     "hours": 6227,
+     "M5_e_main": 19.523549349760724
+    },
+    "aci_0.005": {
+     "M5": 20.422227880062444,
+     "M5_finite_hours": 20.422227880062444,
+     "infinite_hours": 0,
+     "hours": 6227,
+     "M5_e_main": 20.422227880062444
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 18.681303993189356,
+     "infinite_hours": 857,
+     "hours": 6227,
+     "M5_e_main": 18.681303993189356
+    }
+   },
+   "intense": {
+    "split": {
+     "M5": 73.56591961286965,
+     "M5_finite_hours": 73.56591961286965,
+     "infinite_hours": 0,
+     "hours": 2197,
+     "M5_e_main": 73.56591961286965
+    },
+    "mond": {
+     "M5": 54.193171866044814,
+     "M5_finite_hours": 54.193171866044814,
+     "infinite_hours": 0,
+     "hours": 2197,
+     "M5_e_main": 54.193171866044814
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 32.20523345589026,
+     "infinite_hours": 394,
+     "hours": 2197,
+     "M5_e_main": 32.20523345589026
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 50.718888130765734,
+     "infinite_hours": 80,
+     "hours": 2197,
+     "M5_e_main": 50.718888130765734
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 31.19417748341476,
+     "infinite_hours": 671,
+     "hours": 2197,
+     "M5_e_main": 31.19417748341476
+    }
+   },
+   "superintense": {
+    "split": {
+     "M5": 206.55484778026366,
+     "M5_finite_hours": 206.55484778026366,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 206.55484778026366
+    },
+    "mond": {
+     "M5": 143.1098808702433,
+     "M5_finite_hours": 143.1098808702433,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 143.1098808702433
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 60.44189450314374,
+     "infinite_hours": 89,
+     "hours": 212,
+     "M5_e_main": 60.44189450314374
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 107.94634438020199,
+     "infinite_hours": 40,
+     "hours": 212,
+     "M5_e_main": 107.94634438020199
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 59.19153218503509,
+     "infinite_hours": 100,
+     "hours": 212,
+     "M5_e_main": 59.19153218503509
+    }
+   }
+  },
+  "L_h1": {
+   "quiet": {
+    "split": {
+     "M5": 12.611192762576492,
+     "M5_finite_hours": 12.611192762576492,
+     "infinite_hours": 0,
+     "hours": 42488,
+     "M5_e_main": 12.611192762576492
+    },
+    "mond": {
+     "M5": 12.556263589966688,
+     "M5_finite_hours": 12.556263589966688,
+     "infinite_hours": 0,
+     "hours": 42488,
+     "M5_e_main": 12.556263589966688
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 11.979757318999512,
+     "infinite_hours": 105,
+     "hours": 42488,
+     "M5_e_main": 11.97975731899951
+    },
+    "aci_0.005": {
+     "M5": 12.474360874844821,
+     "M5_finite_hours": 12.474360874844821,
+     "infinite_hours": 0,
+     "hours": 42488,
+     "M5_e_main": 12.474360874844821
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 11.868833036004405,
+     "infinite_hours": 933,
+     "hours": 42488,
+     "M5_e_main": 11.868833036004405
+    }
+   },
+   "moderate": {
+    "split": {
+     "M5": 22.348267857429192,
+     "M5_finite_hours": 22.348267857429192,
+     "infinite_hours": 0,
+     "hours": 6227,
+     "M5_e_main": 22.348267857429192
+    },
+    "mond": {
+     "M5": 20.51181204029851,
+     "M5_finite_hours": 20.51181204029851,
+     "infinite_hours": 0,
+     "hours": 6227,
+     "M5_e_main": 20.51181204029851
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 19.269770828943734,
+     "infinite_hours": 107,
+     "hours": 6227,
+     "M5_e_main": 19.269770828943734
+    },
+    "aci_0.005": {
+     "M5": 20.256684569754135,
+     "M5_finite_hours": 20.256684569754135,
+     "infinite_hours": 0,
+     "hours": 6227,
+     "M5_e_main": 20.256684569754135
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 18.158417769278667,
+     "infinite_hours": 851,
+     "hours": 6227,
+     "M5_e_main": 18.158417769278667
+    }
+   },
+   "intense": {
+    "split": {
+     "M5": 51.932628846994625,
+     "M5_finite_hours": 51.932628846994625,
+     "infinite_hours": 0,
+     "hours": 2197,
+     "M5_e_main": 51.932628846994625
+    },
+    "mond": {
+     "M5": 40.96601995678076,
+     "M5_finite_hours": 40.96601995678076,
+     "infinite_hours": 0,
+     "hours": 2197,
+     "M5_e_main": 40.96601995678076
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 30.744501885038822,
+     "infinite_hours": 352,
+     "hours": 2197,
+     "M5_e_main": 30.744501885038822
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 40.91024304928903,
+     "infinite_hours": 66,
+     "hours": 2197,
+     "M5_e_main": 40.91024304928902
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 28.895536848618477,
+     "infinite_hours": 620,
+     "hours": 2197,
+     "M5_e_main": 28.895536848618477
+    }
+   },
+   "superintense": {
+    "split": {
+     "M5": 127.94400784545296,
+     "M5_finite_hours": 127.94400784545296,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 127.94400784545296
+    },
+    "mond": {
+     "M5": 93.9075242840892,
+     "M5_finite_hours": 93.9075242840892,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 93.9075242840892
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 58.76735992487157,
+     "infinite_hours": 78,
+     "hours": 212,
+     "M5_e_main": 58.767359924871585
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 95.28329263809088,
+     "infinite_hours": 35,
+     "hours": 212,
+     "M5_e_main": 95.28329263809088
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 54.806337615088964,
+     "infinite_hours": 85,
+     "hours": 212,
+     "M5_e_main": 54.80633761508897
+    }
+   }
+  },
+  "X_h6": {
+   "quiet": {
+    "split": {
+     "M5": 36.30147797990145,
+     "M5_finite_hours": 36.30147797990145,
+     "infinite_hours": 0,
+     "hours": 42481,
+     "M5_e_main": 36.30147797990145
+    },
+    "mond": {
+     "M5": 36.30464230585751,
+     "M5_finite_hours": 36.30464230585751,
+     "infinite_hours": 0,
+     "hours": 42481,
+     "M5_e_main": 36.30464230585751
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 35.518843879041555,
+     "infinite_hours": 448,
+     "hours": 42481,
+     "M5_e_main": 35.518843879041555
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 36.259139954091985,
+     "infinite_hours": 63,
+     "hours": 42481,
+     "M5_e_main": 36.259139954091985
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 35.324094482307906,
+     "infinite_hours": 7725,
+     "hours": 42481,
+     "M5_e_main": 35.324094482307906
+    }
+   },
+   "moderate": {
+    "split": {
+     "M5": 81.83657247542745,
+     "M5_finite_hours": 81.83657247542745,
+     "infinite_hours": 0,
+     "hours": 6239,
+     "M5_e_main": 81.83657247542745
+    },
+    "mond": {
+     "M5": 78.18282327908646,
+     "M5_finite_hours": 78.18282327908646,
+     "infinite_hours": 0,
+     "hours": 6239,
+     "M5_e_main": 78.18282327908646
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 74.49040480426771,
+     "infinite_hours": 441,
+     "hours": 6239,
+     "M5_e_main": 74.49040480426771
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 74.6076530981159,
+     "infinite_hours": 105,
+     "hours": 6239,
+     "M5_e_main": 74.6076530981159
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 75.94307464758683,
+     "infinite_hours": 3135,
+     "hours": 6239,
+     "M5_e_main": 75.94307464758683
+    }
+   },
+   "intense": {
+    "split": {
+     "M5": 205.2385862832889,
+     "M5_finite_hours": 205.2385862832889,
+     "infinite_hours": 0,
+     "hours": 2192,
+     "M5_e_main": 205.2385862832889
+    },
+    "mond": {
+     "M5": 175.02626401881423,
+     "M5_finite_hours": 175.02626401881423,
+     "infinite_hours": 0,
+     "hours": 2192,
+     "M5_e_main": 175.02626401881423
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 152.21288787946926,
+     "infinite_hours": 719,
+     "hours": 2192,
+     "M5_e_main": 152.21288787946926
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 176.3600471820418,
+     "infinite_hours": 500,
+     "hours": 2192,
+     "M5_e_main": 176.3600471820418
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 136.2929370000767,
+     "infinite_hours": 1258,
+     "hours": 2192,
+     "M5_e_main": 136.2929370000767
+    }
+   },
+   "superintense": {
+    "split": {
+     "M5": 494.35490649067003,
+     "M5_finite_hours": 494.35490649067003,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 494.35490649067003
+    },
+    "mond": {
+     "M5": 424.96831245383004,
+     "M5_finite_hours": 424.96831245383004,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 424.96831245383004
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 495.92849267593454,
+     "infinite_hours": 128,
+     "hours": 212,
+     "M5_e_main": 495.92849267593454
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 702.8959242708304,
+     "infinite_hours": 124,
+     "hours": 212,
+     "M5_e_main": 702.8959242708304
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 375.6068350512807,
+     "infinite_hours": 130,
+     "hours": 212,
+     "M5_e_main": 375.6068350512807
+    }
+   }
+  },
+  "L_h6": {
+   "quiet": {
+    "split": {
+     "M5": 35.34790672268482,
+     "M5_finite_hours": 35.34790672268482,
+     "infinite_hours": 0,
+     "hours": 42481,
+     "M5_e_main": 35.34790672268482
+    },
+    "mond": {
+     "M5": 35.27317294289781,
+     "M5_finite_hours": 35.27317294289781,
+     "infinite_hours": 0,
+     "hours": 42481,
+     "M5_e_main": 35.27317294289781
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 34.645857574205266,
+     "infinite_hours": 657,
+     "hours": 42481,
+     "M5_e_main": 34.645857574205266
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 35.52546822494158,
+     "infinite_hours": 103,
+     "hours": 42481,
+     "M5_e_main": 35.52546822494158
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 34.401292978427755,
+     "infinite_hours": 7401,
+     "hours": 42481,
+     "M5_e_main": 34.40129297842776
+    }
+   },
+   "moderate": {
+    "split": {
+     "M5": 81.02278143213265,
+     "M5_finite_hours": 81.02278143213265,
+     "infinite_hours": 0,
+     "hours": 6239,
+     "M5_e_main": 81.02278143213265
+    },
+    "mond": {
+     "M5": 77.82401243694322,
+     "M5_finite_hours": 77.82401243694322,
+     "infinite_hours": 0,
+     "hours": 6239,
+     "M5_e_main": 77.82401243694322
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 72.90624185100845,
+     "infinite_hours": 465,
+     "hours": 6239,
+     "M5_e_main": 72.90624185100843
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 73.98418538994561,
+     "infinite_hours": 100,
+     "hours": 6239,
+     "M5_e_main": 73.98418538994561
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 72.66100265496078,
+     "infinite_hours": 2931,
+     "hours": 6239,
+     "M5_e_main": 72.66100265496078
+    }
+   },
+   "intense": {
+    "split": {
+     "M5": 211.38041427993295,
+     "M5_finite_hours": 211.38041427993295,
+     "infinite_hours": 0,
+     "hours": 2192,
+     "M5_e_main": 211.38041427993295
+    },
+    "mond": {
+     "M5": 182.36894938026145,
+     "M5_finite_hours": 182.36894938026145,
+     "infinite_hours": 0,
+     "hours": 2192,
+     "M5_e_main": 182.36894938026145
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 162.87167184215724,
+     "infinite_hours": 662,
+     "hours": 2192,
+     "M5_e_main": 162.8716718421572
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 184.4996413174657,
+     "infinite_hours": 432,
+     "hours": 2192,
+     "M5_e_main": 184.4996413174657
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 148.26521811963298,
+     "infinite_hours": 1294,
+     "hours": 2192,
+     "M5_e_main": 148.26521811963298
+    }
+   },
+   "superintense": {
+    "split": {
+     "M5": 520.3979897705257,
+     "M5_finite_hours": 520.3979897705257,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 520.3979897705257
+    },
+    "mond": {
+     "M5": 445.4902078074747,
+     "M5_finite_hours": 445.4902078074747,
+     "infinite_hours": 0,
+     "hours": 212,
+     "M5_e_main": 445.4902078074747
+    },
+    "dtaci": {
+     "M5": Infinity,
+     "M5_finite_hours": 637.3062796041211,
+     "infinite_hours": 118,
+     "hours": 212,
+     "M5_e_main": 637.3062796041212
+    },
+    "aci_0.005": {
+     "M5": Infinity,
+     "M5_finite_hours": 709.6644156331128,
+     "infinite_hours": 109,
+     "hours": 212,
+     "M5_e_main": 709.6644156331126
+    },
+    "aci_0.05": {
+     "M5": Infinity,
+     "M5_finite_hours": 519.8059101173409,
+     "infinite_hours": 143,
+     "hours": 212,
+     "M5_e_main": 519.8059101173409
+    }
+   }
+  }
+ }
+}
