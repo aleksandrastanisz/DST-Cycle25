@@ -8,5 +8,10 @@
   "opened_utc": "2026-11-28T19:26:48Z",
   "commit": "0f3facea8435cfca4ab96e980ecaf13d81e6721c",
   "purpose": "secondary metrics"
+ },
+ {
+  "opened_utc": "2026-11-29T12:37:02Z",
+  "commit": "813d1af48825b6e51c620a2c0458ff0f830142f0",
+  "purpose": "sensitivity S3-S7, X1-X3"
  }
 ]
