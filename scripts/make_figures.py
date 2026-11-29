@@ -90,10 +90,10 @@ def fig_dose_response(sec: dict) -> None:
         ax.set_title(f"coverage M2 (LSTM), h = {h} h", color=INK, fontsize=9)
         ax.set_ylabel("M2" if col == 0 else "")
         ax.set_xticks(x)
-        ax.set_xticklabels([f"({int(b['bin'][0])}, {int(b['bin'][1])}]\nn = {b['windows']}" for b in bins],
-                           fontsize=7)
+        ax.set_xticklabels([f"({int(b['bin'][0])}, {int(b['bin'][1])}], n = {b['windows']}" for b in bins],
+                           fontsize=7, rotation=35, ha="right", rotation_mode="anchor")
         ax.set_xlabel("storm minimum Dst [nT]")
-    fig.suptitle("Skill and coverage by storm depth (M11)", color=INK, fontsize=10)
+    fig.suptitle("Skill and coverage by storm depth (M11); n = number of storm windows", color=INK, fontsize=10)
     fig.tight_layout(rect=(0, 0, 0.8, 1))
     for row in (0, 1):
         axes[row, 1].legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
