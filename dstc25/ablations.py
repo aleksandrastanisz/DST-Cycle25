@@ -50,3 +50,22 @@ def runs() -> list[tuple[str, str, int, int, list[str]]]:
            for h in HORIZONS for s in SEEDS]
     out += [("X4", "L", h, 42, list(F.LSTM_CHANNELS)) for h in HORIZONS]
     return out
+
+
+def ensemble(x, ok: np.ndarray, rows: np.ndarray, model: str, paths: list) -> tuple[np.ndarray, list]:
+    """Mean forecast over seeds for `rows` (indices into x), NaN where the model cannot forecast;
+    also the single-seed forecasts. `paths` are model files already checked against SHA-256."""
+    if model == "X":
+        from dstc25 import xgb_model as M
+        xr = x.iloc[rows]
+    else:
+        from dstc25 import lstm_model as M
+        xr = x[rows]
+    valid = ok[rows]
+    singles = []
+    for p in paths:
+        m = M.load(p)
+        pred = np.full(len(rows), np.nan)
+        pred[valid] = m.predict(xr[valid] if model == "L" else xr.loc[valid])
+        singles.append(pred)
+    return np.mean(singles, axis=0), singles
