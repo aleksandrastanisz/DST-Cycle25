@@ -97,7 +97,7 @@ def fig_dose_response(sec: dict) -> None:
     fig.tight_layout(rect=(0, 0, 0.8, 1))
     for row in (0, 1):
         axes[row, 1].legend(loc="center left", bbox_to_anchor=(1.02, 0.5))
-    fig.savefig(OUT / "fig2_dose_response.png")
+    fig.savefig(OUT / "fig3_dose_response.png")
     plt.close(fig)
 
 
@@ -126,7 +126,7 @@ def fig_gannon(rows: pd.DataFrame) -> None:
     axes[1].set_xlabel("target time (UTC)")
     fig.autofmt_xdate()
     fig.suptitle("Storm of 10-12 May 2024 (minimum -406 nT): LSTM forecasts and intervals", color=INK, fontsize=10)
-    fig.savefig(OUT / "fig3_may2024_storm.png")
+    fig.savefig(OUT / "fig2_may2024_storm.png")
     plt.close(fig)
 
 

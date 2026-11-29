@@ -158,7 +158,7 @@ def main() -> None:
 
     out = RES / "tables"
     out.mkdir(exist_ok=True)
-    (out / "tables.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    (out / "tables.md").write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {(out / 'tables.md').relative_to(ROOT)}")
 
 
