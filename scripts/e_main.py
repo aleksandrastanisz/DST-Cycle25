@@ -40,10 +40,15 @@ M10_CAVEAT = 0.10
 OUT = ROOT / "results" / "e_main"
 
 
-def interval_score(y, f, q, alpha=ALPHA):
-    lo, hi = f - q, f + q
-    with np.errstate(invalid="ignore"):
-        return (hi - lo) + (2 / alpha) * (lo - y) * (y < lo) + (2 / alpha) * (y - hi) * (y > hi)
+def interval_score(y, f, q, alpha=ALPHA) -> np.ndarray:
+    """Interval score of f +- q; infinite for an infinite interval (never NaN, so a mean over
+    hours with an infinite interval is infinite rather than silently skipping those hours)."""
+    y, f, q = (np.asarray(v, dtype=float) for v in (y, f, q))
+    finite = np.isfinite(q)
+    qf = np.where(finite, q, 0.0)
+    lo, hi = f - qf, f + qf
+    score = (hi - lo) + (2 / alpha) * np.maximum(lo - y, 0) + (2 / alpha) * np.maximum(y - hi, 0)
+    return np.where(finite, score, np.inf)
 
 
 def category_rows(rows: pd.DataFrame, cat: str) -> np.ndarray:
