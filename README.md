@@ -8,7 +8,7 @@ Do machine-learning forecasts of the Dst index add anything beyond persistence d
 
 Models are trained on 1995–2009 (mainly solar cycle 23), conformal intervals are calibrated on 2010–2019 (cycle 24), and the main evaluation is run once, under a frozen protocol, on cycle 25 (2020–2025).
 
-**Status:** completed. Protocol: [PROTOCOL_en.md](PROTOCOL_en.md) · [PROTOCOL_pl.md](PROTOCOL_pl.md) (Polish), version 1.3 with the final results and the deviations found after the test; version 1.2 ([10.5281/zenodo.24602843](https://doi.org/10.5281/zenodo.24602843)) was the last before the test period was opened, and version 1.1 was frozen on 2026-11-24 before any model was trained (all versions: [10.5281/zenodo.24511113](https://doi.org/10.5281/zenodo.24511113)). Every change after freezing is listed in the deviations log (protocol §13). All tables: [results/tables/tables.md](results/tables/tables.md).
+**Status:** completed. Protocol: [PROTOCOL_en.md](PROTOCOL_en.md) · [PROTOCOL_pl.md](PROTOCOL_pl.md) (Polish), version 1.3 ([10.5281/zenodo.24692215](https://doi.org/10.5281/zenodo.24692215)) with the final results and the deviations found after the test; version 1.2 ([10.5281/zenodo.24602843](https://doi.org/10.5281/zenodo.24602843)) was the last before the test period was opened, and version 1.1 was frozen on 2026-11-24 before any model was trained (all versions: [10.5281/zenodo.24511113](https://doi.org/10.5281/zenodo.24511113)). Every change after freezing is listed in the deviations log (protocol §13). All tables: [results/tables/tables.md](results/tables/tables.md).
 
 ## Summary
 
