@@ -14,7 +14,7 @@ Models are trained on 1995–2009 (mainly solar cycle 23), conformal intervals a
 
 An XGBoost model (X) and an LSTM (L) were compared with persistence (P) and the empirical O'Brien–McPherron model (E) at horizons of 1 h and 6 h. Storms, not hours, are the unit of analysis.
 
-- **Point forecasts.** In the intense storms of the test period (Dst ≤ −100 nT; 24 windows, 23 analysed) the LSTM kept or increased its advantage over persistence (skill 0.49 at 1 h, 0.34 at 6 h). A loss of skill in storms (H1) was supported only for XGBoost at 1 h, whose storm-time errors are larger (RMSE 11.8 against 8.3 nT for the LSTM). Against model E, the ML advantage did shrink in storms in three of four cases.
+- **Point forecasts.** In the intense storms of the test period (Dst ≤ −100 nT; 24 windows, 23 analysed) the LSTM kept or increased its advantage over persistence (skill 0.49 at 1 h, 0.34 at 6 h). A loss of skill in storms (H1) was supported only for XGBoost at 1 h, whose storm-time errors are larger (RMSE 11.8 against 8.3 nT for the LSTM). The likely cause is a defect of this XGBoost configuration, found after the test: the saved models never split a Dst lag below −128 nT, so below that level their forecast ignores how deep Dst is (see H1). Against model E, the ML advantage did shrink in storms in three of four cases.
 - **Coverage across cycles.** Coverage of Mondrian conformal intervals in intense storms fell from cycle 24 to cycle 25 (H2, supported in three of four cases; e.g. from 0.76 to 0.69 for XGBoost at 6 h).
 - **Adaptive intervals.** Adaptive conformal inference (DtACI) raised that coverage by 8.5–17 percentage points (H3, supported in three of four cases; the fourth missed the 0.85 coverage floor by 0.005).
 - **Caveat.** Much of the DtACI gain comes from intervals that become infinite: 16–18% of intense-storm hours at 1 h and 31–33% at 6 h. This is consistent with a calibration set from the weak cycle 24 that contained no errors as large as those of cycle-25 storms; the adaptation settings may contribute as well: the step size clearly matters for single-step C-ACI (sensitivity analysis S1), while the window I was not tested.
@@ -106,6 +106,8 @@ Errors in intense storms were 1.2–1.6 times larger in cycle 25 than in cycle 2
 
 H1 was supported only for XGBoost at 1 h, and removing any one of six storms changes that decision. In the other three cases skill relative to persistence was higher in intense storms than in quiet periods; the power analysis on cycle 24 had already shown the same pattern (P0, protocol §13). Persistence fails most where Dst changes fastest, so a model that tracks the solar-wind driving gains most there.
 
+**Defect of model X (found after the test; protocol §13, 2026-11-30).** X uses `tree_method = hist` with the default number of bins, as registered, and forecasts the level Dst(t + h) rather than its change. Hours with Dst ≤ −100 nT are rare in training, so no split of any saved X model on a Dst lag lies below −128 nT (`scripts/x_split_thresholds.py`, model files only). For a lower Dst(t), X ignores the level of Dst and can follow only its recent 1 h and 3 h changes. This matches the storm phases: at 1 h, skill in the recovery phase of intense storms is −1.21 for X against 0.33 for the LSTM, while in the main phase, where Dst falls fast, X reaches 0.42. The H1 result for X at 1 h therefore describes this configuration, not tree ensembles or machine learning in general. A sign was visible before the test: in R0 at 1 h, X had a higher MSE than E. The decisions were left unchanged, and no corrected X was evaluated.
+
 The answer depends on the reference. Relative to model E (sensitivity analysis S4), the ML advantage shrank in storms for X at 1 h, X at 6 h and L at 6 h: machine learning outperforms E mainly in quiet conditions, while in storms the simple injection–decay model captures much of what the ML models learn. Shorter storm windows (S3) and including every hour that X and P forecast (S5) left H1 unchanged.
 
 ### H2: Mondrian coverage from cycle 24 to cycle 25
@@ -172,7 +174,7 @@ Change in M1 in intense storms relative to the full model, with 95% intervals:
 
 ## Discussion
 
-**Point forecasts.** The concern that ML forecasts of Dst mostly extend persistence (Laperre et al. 2020) is partly supported: at 1 h about half of the intense storms show the hidden-persistence signature for both ML models. The ablations show, however, that the advantage of the LSTM in storms comes from combining the current Dst with the solar wind, since removing either input hurts. A loss of skill in storms (H1) appeared only for XGBoost at 1 h, and against a physical baseline rather than against persistence. Whether the weakness of XGBoost at 1 h comes from tree ensembles not extrapolating beyond the training range is a plausible explanation that this study did not test. Which reference matters depends on the use: persistence is the operational fallback, while E is the cheapest model that already knows about driving.
+**Point forecasts.** The concern that ML forecasts of Dst mostly extend persistence (Laperre et al. 2020) is partly supported: at 1 h about half of the intense storms show the hidden-persistence signature for both ML models. Without the Dst channel the LSTM loses most of its advantage (A1); its dependence on the solar-wind inputs was not tested, because the ablations without them were run only for XGBoost. A loss of skill relative to persistence (H1) was supported only for XGBoost at 1 h, most likely because of the defect described under H1; relative to model E (S4), the ML advantage shrank in storms in three of four cases. Which reference matters depends on the use: persistence is the operational fallback, while E is the cheapest model that already knows about driving.
 
 **Uncertainty.** Both conformal methods that rely on a fixed calibration distribution undercover badly in intense storms. C-split covered 54–65% instead of 90%. C-Mond started from 75–84% already in cycle 24 and lost a further 4.7–7.9 points in cycle 25; its low main-phase coverage is consistent with conditioning on the current Dst failing to anticipate the main phase. Adaptive conformal inference restores nominal-looking coverage, but often only by giving up. This is consistent with a calibration set that holds no residuals as large as the current errors, which leaves an online method reweighting those residuals with no finite answer; the adaptation settings (I and the step sizes) may contribute, and separating the two would need a test with other settings or a calibration period that includes strong storms. The result also carries a practical warning: a coverage near 90% can hide a large share of uninformative intervals, so the share of infinite intervals should always be reported next to coverage.
 
@@ -181,12 +183,13 @@ Change in M1 in intense storms relative to the full model, with 95% intervals:
 - The models were trained on 1995–2009 and never saw cycle 24; an operational model retrained on recent data might behave differently.
 - Skill at 1 h is an upper bound, because the Dst input is the final or provisional version rather than the real-time one.
 - Dst for 2021–2025 is provisional.
+- All results for XGBoost (H1–H3, M6, M7 and the ablations A2–A4) come from models that do not resolve Dst below −128 nT (see H1).
 - The deepest bins in Figure 3 contain one to three storms each.
 - The results concern these models and interval methods only. Comparisons with published models (e.g. Sandu and Beșliu-Ionescu 2026) would need matched periods, Dst versions and metrics.
 
 ## Conclusions
 
-1. An LSTM using Dst and solar wind keeps its skill over persistence in the intense storms of cycle 25. XGBoost at 1 h does not, and relative to a physics-based model the ML advantage shrinks in storms.
+1. An LSTM using Dst and solar wind keeps its skill over persistence in the intense storms of cycle 25. XGBoost at 1 h does not, most likely because its configuration does not resolve Dst below −128 nT. Relative to a physics-based model, the ML advantage shrinks in storms.
 2. Conformal intervals calibrated on cycle 24 undercover in cycle-25 storms. Mondrian classes by the current Dst help less than expected and lose 4.7–7.9 points of coverage between cycles.
 3. Adaptive conformal inference raises coverage substantially, close to the nominal level at 1 h. At 6 h, however, a third of intense-storm hours get an infinite interval, consistent with cycle-24 residuals being too small, so coverage alone overstates its usefulness.
 
@@ -210,9 +213,10 @@ The full pipeline, in the order of protocol §15:
 | secondary metrics, sensitivity analyses | `secondary_metrics.py`, `sensitivity.py` | yes |
 | ablations and repeat X4, coverage curves M13 | `train_ablations.py`, `ablations_eval.py` | evaluation only |
 | correction of the interval score M5 | `m5_correction.py` | yes |
+| lowest Dst split thresholds of the X models (defect found after the test) | `x_split_thresholds.py` | no (model files only) |
 | tables and figures | `make_tables.py`, `make_figures.py` | no (saved results) |
 
-Every script from E-main onwards first checks the data checksums, that the commit descends from the latest protocol tag and that the repository is clean (`dstc25/guard.py`), and then records the opening in `results/test_openings.json`. Trained models are in `models/`. Large intermediate forecasts (`results/forecasts/*.parquet`) are not in the repository; they are recorded by SHA-256 and can be regenerated.
+Every script that reads the test data first checks the data checksums, that the commit descends from the latest protocol tag and that the repository is clean (`dstc25/guard.py`), and then records the opening in `results/test_openings.json`. Trained models are in `models/`. Large intermediate forecasts (`results/forecasts/*.parquet`) are not in the repository; they are recorded by SHA-256 and can be regenerated.
 
 ## Data sources
 
